@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meni Qanchalik Bilasan? — 12 Savollik Test</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --card-2: #222634;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #facc15;
+      --accent-dark: #111318;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: #2e3446;
+    }
+
+    body[data-theme="ocean"] {
+      --bg: #0b1622;
+      --card: #122235;
+      --card-2: #192f49;
+      --text: #f0f9ff;
+      --muted: #93c5fd;
+      --accent: #38bdf8;
+      --accent-dark: #07131e;
+      --border: #234163;
+    }
+
+    body[data-theme="emerald"] {
+      --bg: #0b1712;
+      --card: #12241d;
+      --card-2: #193329;
+      --text: #ecfdf5;
+      --muted: #86efac;
+      --accent: #4ade80;
+      --accent-dark: #071710;
+      --border: #234739;
+    }
+
+    body[data-theme="royal"] {
+      --bg: #140f24;
+      --card: #1e1736;
+      --card-2: #292049;
+      --text: #f5f3ff;
+      --muted: #c4b5fd;
+      --accent: #c084fc;
+      --accent-dark: #140b24;
+      --border: #3a2d66;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--card-2) 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 700px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: auto;
+      padding: 9px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .history-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .history-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .history-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .history-score {
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .empty-history {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 10px 0;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .question-text {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .opt-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .feedback {
+      min-height: 24px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .score-big {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="gold">
+  <div class="app">
+    <!-- START SCREEN -->
+    <div id="startScreen">
+      <div class="top-bar">
+        <div class="badge">12 SAVOLLIK INTERAKTIV TEST</div>
+        <div class="theme-switcher" title="Rang mavzusini tanlang">
+          <button type="button" class="theme-dot active" data-set-theme="gold" style="background:#facc15;" aria-label="Sariq mavzu"></button>
+          <button type="button" class="theme-dot" data-set-theme="ocean" style="background:#38bdf8;" aria-label="Ko'k mavzu"></button>
+          <button type="button" class="theme-dot" data-set-theme="emerald" style="background:#4ade80;" aria-label="Yashil mavzu"></button>
+          <button type="button" class="theme-dot" data-set-theme="royal" style="background:#c084fc;" aria-label="Binafsha mavzu"></button>
+        </div>
+      </div>
+
+      <h1>Meni qanchalik yaxshi bilasan?</h1>
+      <p class="subtitle">
+        12 ta savolga javob ber. Test yakunida natijang va foizing Telegram botimga yuboriladi hamda natijalar ro‘yxatiga qo‘shiladi.
+      </p>
+
+      <div class="input-group">
+        <label for="friendName">Isming yoki Telegram username’ing</label>
+        <input type="text" id="friendName" placeholder="Masalan: @Abubakir_oka yoki Javohir" />
+      </div>
+
+      <button type="button" class="btn" id="startBtn">Testni Boshlash</button>
+
+      <div class="history-box">
+        <div class="history-header">
+          <div class="history-title">Kimlar javob bergan (<span id="historyCount">0</span>)</div>
+          <div class="history-actions">
+            <button type="button" class="btn-secondary" id="copyHistoryBtn">Copy</button>
+            <button type="button" class="btn-secondary" id="clearHistoryBtn">Tozalash</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="qCounter">Savol 1 / 12</span>
+          <span id="liveScore">To‘g‘ri: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <button type="button" class="btn hidden" id="nextBtn">Keyingi Savol</button>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="hidden">
+      <div class="result-box">
+        <div class="badge">TEST YAKUNLANDI</div>
+        <h2 id="resultTitle">Natijangiz</h2>
+        <div class="score-big" id="percentText">0%</div>
+        <p class="subtitle" id="detailText" style="margin-bottom: 10px;"></p>
+
+        <div class="status-msg" id="sendStatus">
+          Natija Telegramga yuborilmoqda...
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="homeBtn">Bosh Sahifa</button>
+          <button type="button" class="btn" id="restartBtn">Qayta Topshirish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "9237721731:AAGQIp3ZecNQbhGZJYrEv_tebIaALWUrq30";
+    const CHAT_ID = "8407903658";
+    const STORAGE_KEY = "meni_bilasanmi_results_v1";
+    const THEME_KEY = "meni_bilasanmi_theme_v1";
+
+    // Har bir savolda A, B, C, D variantlardagi elementlar soni bir xil
+    const QUESTIONS = [
+      {
+        q: "1. To‘liq ism-sharifim qaysi variantda to‘g‘ri berilgan?",
+        options: {
+          A: ["Abdulaziz", "G‘offorjonov", "Farhodjonovich"],
+          B: ["Abdulaziz", "Farhodjonovich", "G‘offorjonov"],
+          C: ["Azizbek", "G‘offorjonov", "Farhodjonovich"],
+          D: ["Abdulaziz", "Muhammadjonov", "Olimjonovich"]
+        },
+        answer: "A"
+      },
+      {
+        q: "2. Tug‘ilgan joyim / hududim qaysi variantda ko‘rsatilgan?",
+        options: {
+          A: ["Namangan", "Norin"],
+          B: ["Toshkent", "Chilonzor"],
+          C: ["Andijon", "Asaka"],
+          D: ["Farg‘ona", "Qo‘qon"]
+        },
+        answer: "A"
+      },
+      {
+        q: "3. Qaysi maktabda o‘qiyman?",
+        options: {
+          A: ["STEM School"],
+          B: ["Prezident maktabi"],
+          C: ["IT Park maktabi"],
+          D: ["Ixtisoslashgan litsey"]
+        },
+        answer: "A"
+      },
+      {
+        q: "4. Yoqtirgan ranglarim qaysilar?",
+        options: {
+          A: ["Oq", "Qora"],
+          B: ["Ko‘k", "Yashil"],
+          C: ["Qizil", "Sariq"],
+          D: ["Binafsha", "Pushti"]
+        },
+        answer: "A"
+      },
+      {
+        q: "5. Menga ko‘proq yoqadigan fasllar qaysilar?",
+        options: {
+          A: ["Qish", "Yoz"],
+          B: ["Bahor", "Kuz"],
+          C: ["Faqat bahor"],
+          D: ["Faqat kuz"]
+        },
+        answer: "A"
+      },
+      {
+        q: "6. Qaysi yo‘nalishlar variantida men bilan bog‘liq joylar berilgan?",
+        options: {
+          A: ["Turkiya", "Dubay", "Qozog‘iston"],
+          B: ["Yaponiya", "Germaniya", "Fransiya"],
+          C: ["Koreya", "Xitoy", "Kanada"],
+          D: ["Misr", "Qatar", "Angliya"]
+        },
+        answer: "A"
+      },
+      {
+        q: "7. Menga yoqadigan mashina brendlari qaysilar?",
+        options: {
+          A: ["Mercedes-Benz", "Porsche", "Cadillac"],
+          B: ["Toyota", "Hyundai", "Chevrolet"],
+          C: ["BMW", "Audi", "Lexus"],
+          D: ["Kia", "Cobalt", "Damas"]
+        },
+        answer: "A"
+      },
+      {
+        q: "8. Sevimli taomlarim qaysilar?",
+        options: {
+          A: ["Osh", "Pitsa"],
+          B: ["Manti", "Lag‘mon"],
+          C: ["Shashlik", "Somsa"],
+          D: ["Burger", "Norin"]
+        },
+        answer: "A"
+      },
+      {
+        q: "9. Meni ko‘proq qiziqtiradigan sohalar qaysilar?",
+        options: {
+          A: ["Texnika", "Robototexnika", "Kod"],
+          B: ["Rasm chizish", "Raqs", "Moda"],
+          C: ["Pazandachilik", "Bog‘dorchilik", "Tikuvchilik"],
+          D: ["Futbol", "Suzish", "Shaxmat"]
+        },
+        answer: "A"
+      },
+      {
+        q: "10. Kelajakdagi asosiy maqsadlarim qaysilar?",
+        options: {
+          A: ["Muhandis bo‘lish", "Ixtirochi bo‘lish"],
+          B: ["Shifokor bo‘lish", "O‘qituvchi bo‘lish"],
+          C: ["Advokat bo‘lish", "Bankir bo‘lish"],
+          D: ["Bloger bo‘lish", "Aktyor bo‘lish"]
+        },
+        answer: "A"
+      },
+      {
+        q: "11. Do‘stlarim nazdida qanday xususiyatlarim bilan ajralib turaman?",
+        options: {
+          A: ["Quvnoqlik", "Jiddiylik"],
+          B: ["Tinchlik", "Beparvolik"],
+          C: ["Shoshqaloqlik", "Tortinchoqlik"],
+          D: ["Qat’iyatsizlik", "Xotirjamlik"]
+        },
+        answer: "A"
+      },
+      {
+        q: "12. Birinchi tanishuvda xarakterim qanday ko‘rinadi?",
+        options: {
+          A: ["Ochiq va samimiy muloqot"],
+          B: ["Mutlaqo gapirmaydigan"],
+          C: ["Juda qo‘pol va sovuq"],
+          D: ["Doim jahli chiqadigan"]
+        },
+        answer: "A"
+      }
+    ];
+
+    let friendName = "";
+    let currentIndex = 0;
+    let correctCount = 0;
+    let answered = false;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const friendNameInput = document.getElementById("friendName");
+    const startBtn = document.getElementById("startBtn");
+    const historyCount = document.getElementById("historyCount");
+    const historyList = document.getElementById("historyList");
+    const copyHistoryBtn = document.getElementById("copyHistoryBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    const qCounter = document.getElementById("qCounter");
+    const liveScore = document.getElementById("liveScore");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const resultTitle = document.getElementById("resultTitle");
+    const percentText = document.getElementById("percentText");
+    const detailText = document.getElementById("detailText");
+    const sendStatus = document.getElementById("sendStatus");
+    const homeBtn = document.getElementById("homeBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function applyTheme(themeName) {
+      document.body.setAttribute("data-theme", themeName);
+      localStorage.setItem(THEME_KEY, themeName);
+      document.querySelectorAll(".theme-dot").forEach((dot) => {
+        dot.classList.toggle("active", dot.dataset.setTheme === themeName);
+      });
+    }
+
+    document.querySelectorAll(".theme-dot").forEach((dot) => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistoryEntry(entry) {
+      const list = getHistory();
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderHistory();
+    }
+
+    function escapeText(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      historyCount.textContent = list.length;
+
+      if (!list.length) {
+        historyList.innerHTML = `<div class="empty-history">Hali hech kim test ishlamagan.</div>`;
+        return;
+      }
+
+      historyList.innerHTML = list
+        .map(
+          (item) => `
+          <div class="history-item">
+            <div>
+              <div><strong>${escapeText(item.name)}</strong></div>
+              <div class="history-meta">${escapeText(item.time)} • ${item.correct}/${item.total} to‘g‘ri</div>
+            </div>
+            <div class="history-score">${item.percent}%</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function copyHistory() {
+      const list = getHistory();
+      if (!list.length) {
+        copyHistoryBtn.textContent = "Bo‘sh";
+        setTimeout(() => (copyHistoryBtn.textContent = "Copy"), 1200);
+        return;
+      }
+
+      const text =
+        "Meni Qanchalik Bilasan? — Natijalar:\n" +
+        list
+          .map(
+            (item, idx) =>
+              `${idx + 1}. ${item.name} — ${item.percent}% (${item.correct}/${item.total}) [${item.time}]`
+          )
+          .join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyHistoryBtn.textContent = "Nusxalandi!";
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copyHistoryBtn.textContent = "Nusxalandi!";
+      }
+
+      setTimeout(() => (copyHistoryBtn.textContent = "Copy"), 1500);
+    }
+
+    function formatOption(arr) {
+      return arr.join(" • ");
+    }
+
+    function startQuiz() {
+      const rawName = friendNameInput.value.trim();
+      friendName = rawName || "Noma'lum do‘st";
+      currentIndex = 0;
+      correctCount = 0;
+      answered = false;
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      nextBtn.classList.add("hidden");
+      feedbackBox.textContent = "";
+      optionsBox.innerHTML = "";
+
+      const item = QUESTIONS[currentIndex];
+      qCounter.textContent = `Savol ${currentIndex + 1} / ${QUESTIONS.length}`;
+      liveScore.textContent = `To‘g‘ri: ${correctCount}`;
+      progressFill.style.width = `${(currentIndex / QUESTIONS.length) * 100}%`;
+      questionText.textContent = item.q;
+
+      ["A", "B", "C", "D"].forEach((letter) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="opt-letter">${letter}</span>
+          <span>${formatOption(item.options[letter])}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(letter, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectOption(letter, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = QUESTIONS[currentIndex];
+      const allBtns = optionsBox.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (letter === item.answer) {
+        correctCount++;
+        clickedBtn.classList.add("correct");
+        feedbackBox.textContent = "To‘g‘ri javob!";
+        liveScore.textContent = `To‘g‘ri: ${correctCount}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        const letters = ["A", "B", "C", "D"];
+        const rightIdx = letters.indexOf(item.answer);
+        if (allBtns[rightIdx]) {
+          allBtns[rightIdx].classList.add("correct");
+        }
+        feedbackBox.textContent = `Noto‘g‘ri. To‘g‘ri javob: ${item.answer} (${formatOption(item.options[item.answer])})`;
+      }
+
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Natijani Ko‘rish" : "Keyingi Savol";
+      nextBtn.classList.remove("hidden");
+    }
+
+    async function sendResultToTelegram(percent, nowStr) {
+      const message =
+        `Yangi Test Natijasi!\n\n` +
+        `Ishtirokchi: ${friendName}\n` +
+        `To'g'ri javoblar: ${correctCount} / ${QUESTIONS.length}\n` +
+        `Natija: ${percent}%\n` +
+        `Vaqt: ${nowStr}`;
+
+      try {
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: message
+          })
+        });
+
+        const data = await res.json();
+        if (data.ok) {
+          sendStatus.textContent = "Natija va foizingiz Telegram botingizga yuborildi!";
+        } else {
+          sendStatus.textContent = `Telegram javobi (${data.error_code}): ${data.description}`;
+        }
+      } catch (err) {
+        sendStatus.textContent = `Tarmoq xatosi: ${err.message}`;
+      }
+    }
+
+    function showResult() {
+      progressFill.style.width = "100%";
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const percent = Math.round((correctCount / QUESTIONS.length) * 100);
+      const nowStr = new Date().toLocaleString("uz-UZ");
+
+      resultTitle.textContent = `${friendName}, natijangiz:`;
+      percentText.textContent = `${percent}%`;
+      detailText.textContent = `12 ta savoldan ${correctCount} tasiga to‘g‘ri javob berdingiz.`;
+      sendStatus.textContent = "Natija Telegramga yuborilmoqda...";
+
+      saveHistoryEntry({
+        name: friendName,
+        correct: correctCount,
+        total: QUESTIONS.length,
+        percent,
+        time: nowStr
+      });
+
+      sendResultToTelegram(percent, nowStr);
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    copyHistoryBtn.addEventListener("click", copyHistory);
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    homeBtn.addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      renderHistory();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      renderHistory();
+    });
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || "gold";
+    applyTheme(savedTheme);
+    renderHistory();
+  </script>
+</body>
+</html>
